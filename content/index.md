@@ -9,7 +9,15 @@ My name is Derrick Wippler, I’m a Developer, Mentor, Friend, Father, Husband, 
 
 ### Things I'm doing now
 
-I'm building open source software. Right now that's Querator, dispatch and Tiger.
+I'm building open source software. Right now that's dispatch, Tiger and Querator.
+
+#### dispatch
+
+[dispatch](https://github.com/kapetan-io/dispatch) is an autonomous build workflow. Move a ticket to In Progress and an AI agent works it, chasing review comments and failing checks, until the pull request is ready for me to review. It only interrupts me for the calls that are mine to make.
+
+#### Tiger
+
+[Tiger](https://github.com/kapetan-io/tiger) is a static analyzer that holds Go code written by AI agents to strict, testable rules, like every loop has a bound and every goroutine has an owner.
 
 #### Querator
 
@@ -21,18 +29,6 @@ It's open source and offers clients Almost Exactly Once Delivery, using any data
 - Repo: https://github.com/kapetan-io/querator
 - Trello Board: https://trello.com/b/cey2cB3i/querator
 - Discord: https://discord.gg/XwfBdN9wdg
-
-#### dispatch
-
-[dispatch](https://github.com/kapetan-io/dispatch) is an autonomous build workflow. Move a ticket to In Progress and an AI agent works it, chasing review comments and failing checks, until the pull request is ready for me to review. It only interrupts me for the calls that are mine to make.
-
-#### Tiger
-
-[Tiger](https://github.com/kapetan-io/tiger) is a static analyzer that holds Go code written by AI agents to strict, testable rules, like every loop has a bound and every goroutine has an owner.
-
-#### Claude Code
-
-I'm also a big fan of Claude Code which I use everyday to increase productivity and code quality. You can find my current version of [Claude Code Dot Files Here](https://github.com/thrawn01/claude-dotfiles/)
 
 ### Things I've Built
 
