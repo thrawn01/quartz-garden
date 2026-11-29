@@ -9,8 +9,6 @@ My name is Derrick Wippler, I’m a Developer, Mentor, Friend, Father, Husband, 
 
 ### Things I'm doing now
 
-I'm building open source software. Right now that's dispatch, Tiger and Querator.
-
 #### dispatch
 
 [dispatch](https://github.com/kapetan-io/dispatch) is an autonomous build workflow. Move a ticket to In Progress and an AI agent works it, chasing review comments and failing checks, until the pull request is ready for me to review. It only interrupts me for the calls that are mine to make.
@@ -21,13 +19,12 @@ I'm building open source software. Right now that's dispatch, Tiger and Querator
 
 #### Querator
 
-I'm building [Querator.IO](https://querator.io), which is a high scale lease based queue system.
+[Querator.IO](https://querator.io), is a high scale lease based queue system.
 
-It's open source and offers clients Almost Exactly Once Delivery, using any database which supports sorted primary keys -- which is just about any database. It's built from the battle tested lessons we learned scaling [Mailgun](https://mailgun.com) from millions to tens of billions of emails a day.
+Its a distributed always available Almost Exactly Once Delivery Queue. Instead re-inventing a database, it uses any database which supports sorted primary keys, which is just about any database. It's built from the battle tested lessons we learned scaling [Mailgun](https://mailgun.com) from millions to tens of billions of emails a day.
 
 - Website https://querator.io
 - Repo: https://github.com/kapetan-io/querator
-- Trello Board: https://trello.com/b/cey2cB3i/querator
 - Discord: https://discord.gg/XwfBdN9wdg
 
 ### Things I've Built
@@ -38,7 +35,7 @@ It's open source and offers clients Almost Exactly Once Delivery, using any data
 - [GroupCache Fork](https://github.com/groupcache/groupcache-go) A modified version of [group cache](https://github.com/golang/groupcache) with support for `context.Context`, [go modules](https://github.com/golang/go/wiki/Modules), and explicit key removal and expiration and bunch of other stuff.
 - [Hubble](https://github.com/thrawn01/hubble) is a CLI tool for managing environment variables for other CLI tools like novaclient and kubectl
 - [Git-clip](https://github.com/thrawn01/clip) is a CLI tool used in conjunction with `git` to manage git branches, by "clipping" old branches and providing visibility into the state of you local branches at a glance.
-- [SuperRetro 16](https://play.google.com/store/apps/details?id=com.neutronemulation.super_retro_16) is a SNES emulator I wrote with a good friend and tried to form a company around.
+- [SuperRetro 16](http://superretro16.com/) is a SNES emulator I wrote with a good friend and tried to form a company around.
 
 ### Things I Believe
 
