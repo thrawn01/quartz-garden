@@ -9,17 +9,17 @@ My name is Derrick Wippler, I’m a Developer, Mentor, Friend, Father, Husband, 
 
 #### dispatch
 
-[dispatch](https://github.com/kapetan-io/dispatch) is an autonomous build workflow. Move a ticket to In Progress and an AI agent works it, chasing review comments and failing checks, until the pull request is ready for me to review. It only interrupts me for the calls that are mine to make.
+[dispatch](https://github.com/kapetan-io/dispatch) is an autonomous build workflow. Move a ticket to In Progress and an AI agent works it, chasing review comments and failing checks, until the pull request is ready for me to review. 
 
 #### Tiger
 
-[Tiger](https://github.com/kapetan-io/tiger) is a static analyzer that holds Go code written by AI agents to strict, testable rules, like every loop has a bound and every goroutine has an owner.
+[Tiger](https://github.com/kapetan-io/tiger) is a static analyzer that enforces strict, testable rules on Go code written by AI agents.
 
 #### Querator
 
 [Querator.IO](https://querator.io), is a high scale lease based queue system.
 
-Its a distributed always available Almost Exactly Once Delivery Queue. Instead re-inventing a database, it uses any database which supports sorted primary keys, which is just about any database. It's built from the battle tested lessons we learned scaling [Mailgun](https://mailgun.com) from millions to tens of billions of emails a day.
+Its a distributed always available Almost Exactly Once Delivery Queue. Turn any database which supports sorted primary keys, into a highly scalable distributed queue. It's built from the battle tested lessons we learned scaling [Mailgun](https://mailgun.com) from millions to tens of billions of emails a day.
 
 - Website https://querator.io
 - Repo: https://github.com/kapetan-io/querator
