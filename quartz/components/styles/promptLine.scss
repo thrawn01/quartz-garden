@@ -1,0 +1,17 @@
+@use "../../styles/layout.scss" as *;
+
+.prompt-line {
+  margin: 0 0 8px;
+  color: var(--secondary);
+  font-size: 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+
+  .typed {
+    display: inline-block;
+  }
+
+  @media #{$phone} {
+    font-size: 18px;
+  }
+}

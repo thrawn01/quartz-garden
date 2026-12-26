@@ -3,8 +3,6 @@ title: Grammar, On My Terms
 description: The personal website of Derrick J Wippler, my opinions are my own and are likely insane and incomprehensible. Enter at your own risk
 ---
 
-![[images/banner-background.png]]
-
 My name is Derrick Wippler, I’m a Developer, Mentor, Friend, Father, Husband, Entrepreneur, Gamer, Quality Fanatic, and Open Source Builder.
 
 ### Things I'm doing now
@@ -56,4 +54,4 @@ I helped lead the engineering department at [mailgun.com](https://mailgun.com) s
 
 ### Blog
 
-See [[Posts|All My Blog Posts]]
+See [[posts/index|All My Blog Posts]]

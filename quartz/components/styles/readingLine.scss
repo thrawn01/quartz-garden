@@ -1,0 +1,42 @@
+@use "../../styles/layout.scss" as *;
+
+.reading-line {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  font-size: 16px;
+  color: var(--dark);
+  background: #0b3038;
+
+  .column {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .file-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  a {
+    padding: 7px 0;
+  }
+
+  output {
+    min-width: 5ch;
+    text-align: right;
+    color: var(--tertiary);
+  }
+
+  @media #{$phone} {
+    font-size: 15px;
+  }
+}
+
+body:has(.reading-line) {
+  padding-bottom: 40px;
+}

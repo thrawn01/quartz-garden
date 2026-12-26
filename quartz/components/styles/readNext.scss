@@ -1,0 +1,41 @@
+@use "../../styles/layout.scss" as *;
+
+.page-footer > .read-next {
+  padding-top: 30px;
+
+  section {
+    max-width: var(--lineWidth);
+    padding-bottom: 44px;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 28px;
+  }
+
+  .neighbours {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 40px;
+
+    p {
+      margin: 0;
+    }
+
+    span {
+      display: block;
+      color: var(--gray);
+    }
+
+    a {
+      display: inline-block;
+      padding: 6px 0;
+    }
+  }
+
+  @media #{$phone} {
+    .neighbours {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

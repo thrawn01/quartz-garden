@@ -1,0 +1,76 @@
+button.enlarge {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 34px 0 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+
+  img {
+    display: block;
+    width: 100%;
+    margin: 0;
+  }
+
+  &::after {
+    content: "tap to enlarge";
+    content: "tap to enlarge" / "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 8px;
+    font-size: 17px;
+    color: var(--gray);
+  }
+
+  &:hover img {
+    outline: 2px solid var(--tertiary);
+    outline-offset: 3px;
+  }
+}
+
+dialog.enlarged-diagram {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  color: var(--gray);
+  background: var(--light);
+  border: 0;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  form {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 20px;
+    border-bottom: 2px solid var(--lightgray);
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--tertiary);
+    background: none;
+    border: 0;
+  }
+
+  .diagram {
+    flex: 1;
+    overflow: auto;
+
+    img {
+      display: block;
+      width: max(100%, 1300px);
+      max-width: none;
+      margin: 0;
+    }
+  }
+}

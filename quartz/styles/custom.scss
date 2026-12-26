@@ -1,3 +1,544 @@
 @use "./base.scss";
+@use "./layout.scss" as *;
 
-// put your custom CSS here!
+:root {
+  color-scheme: dark;
+  --codeBackground: #061d24;
+  --quietMark: #4b8791;
+  --gutter: 40px;
+  --lineWidth: 740px;
+
+  @media #{$phone} {
+    --gutter: 18px;
+  }
+}
+
+body {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+// One column under a full-width heading, in place of Quartz's three
+.page {
+  max-width: none;
+
+  & > #quartz-body {
+    display: block;
+    padding: 0;
+
+    & > .sidebar.left,
+    & > .sidebar.right,
+    & .center > hr {
+      display: none;
+    }
+
+    & .page-header,
+    & .page-footer {
+      margin: 0;
+    }
+
+    & header {
+      display: block;
+      margin: 0;
+    }
+  }
+}
+
+.column,
+.center > article,
+.center > .popover-hint,
+.page-footer > div:not(.reading-line) {
+  box-sizing: border-box;
+  max-width: calc(1040px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 3px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+th {
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.15;
+  text-wrap: balance;
+  scroll-margin-top: 20px;
+}
+
+a,
+a.internal {
+  color: var(--secondary);
+  font-weight: 400;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--lightgray);
+  text-underline-offset: 5px;
+  transition: none;
+
+  &:hover {
+    color: var(--light);
+    background: var(--tertiary);
+  }
+
+  &.tag-link::before {
+    content: "#";
+  }
+
+  &:has(> img):hover {
+    background: none;
+  }
+}
+
+.prompt {
+  color: var(--tertiary);
+}
+
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.grep-match {
+  outline: 2px solid var(--tertiary);
+  outline-offset: 8px;
+}
+
+code {
+  font-size: 1em;
+  padding: 0;
+  color: var(--tertiary);
+  background: none;
+  overflow-wrap: anywhere;
+}
+
+// Writing: posts, notes and every other Markdown page
+.center > article:not(.home-page) {
+  padding-top: 34px;
+  padding-bottom: 30px;
+  font-size: 19px;
+
+  &::before {
+    content: "";
+    display: block;
+    border-top: 2px solid var(--lightgray);
+    margin-bottom: 34px;
+  }
+
+  & > * {
+    max-width: var(--lineWidth);
+  }
+
+  p,
+  li,
+  tbody {
+    line-height: 1.7;
+  }
+
+  p {
+    margin: 0 0 22px;
+  }
+
+  h1,
+  h2 {
+    font-size: 32px;
+    margin: 54px 0 16px;
+  }
+
+  h3 {
+    font-size: 25px;
+    margin: 40px 0 12px;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: 21px;
+    margin: 32px 0 10px;
+  }
+
+  // Headings keep their Markdown marks, which screen readers skip
+  @each $level, $marks in (1: "#", 2: "##", 3: "###", 4: "####", 5: "#####", 6: "######") {
+    h#{$level}::before {
+      content: "#{$marks} ";
+      content: "#{$marks} " / "";
+      color: var(--quietMark);
+    }
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+
+  ol {
+    counter-reset: item;
+  }
+
+  li {
+    position: relative;
+    padding: 0 0 12px 40px;
+
+    & > :is(ul, ol) {
+      margin: 12px 0 0;
+    }
+
+    & > p:last-child {
+      margin: 0;
+    }
+
+    &::before {
+      position: absolute;
+      left: 12px;
+      color: var(--tertiary);
+      content: "*";
+    }
+  }
+
+  ol > li {
+    counter-increment: item;
+
+    &::before {
+      left: 0;
+      content: counter(item) ".";
+    }
+  }
+
+  li:has(> input[type="checkbox"]) {
+    padding-left: 40px;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @media #{$phone} {
+    padding-top: 0;
+    font-size: 18px;
+
+    &::before {
+      margin-bottom: 24px;
+    }
+
+    h1,
+    h2 {
+      font-size: 28px;
+      margin-top: 44px;
+    }
+
+    h3 {
+      font-size: 23px;
+    }
+  }
+}
+
+// Folder and tag pages
+.center > .popover-hint {
+  padding-bottom: 48px;
+
+  h2 {
+    margin: 40px 0 8px;
+    font-size: 28px;
+  }
+}
+
+ul.section-ul {
+  margin: 0;
+  padding: 0;
+}
+
+li.section-li {
+  margin: 0;
+
+  & > .section {
+    grid-template-columns: 8.5em minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0 22px;
+    align-items: baseline;
+    padding: 9px 0;
+
+    & .meta {
+      margin: 0;
+      color: var(--gray);
+      opacity: 1;
+    }
+
+    & h3 {
+      font-size: 1em;
+      line-height: 1.5;
+    }
+
+    & > .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    @media #{$phone} {
+      grid-template-columns: minmax(0, 1fr);
+
+      & > .tags {
+        display: none;
+      }
+    }
+  }
+}
+
+// Quotes get a > on every line, as in an email
+blockquote:not(.callout, .transclude) {
+  position: relative;
+  overflow: hidden;
+  margin: 28px 0;
+  padding: 0 0 0 30px;
+  border: 0;
+
+  &,
+  & p {
+    color: var(--dark);
+  }
+
+  &::before {
+    $marks: "";
+    @for $line from 1 through 60 {
+      $marks: $marks + ">\a ";
+    }
+    content: $marks;
+    content: $marks / "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: pre;
+    line-height: 1.7;
+    color: var(--tertiary);
+  }
+
+  & > p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout.callout {
+  margin: 28px 0;
+  padding: 16px 22px 18px;
+  border: 2px solid var(--lightgray);
+  border-radius: 0;
+  background: none;
+
+  .callout-title {
+    padding: 0;
+    color: var(--tertiary);
+  }
+
+  .callout-icon {
+    display: none;
+  }
+
+  .callout-title-inner p {
+    margin: 0;
+    font-weight: 400;
+    color: inherit;
+    text-transform: lowercase;
+
+    &::before {
+      content: "[";
+    }
+
+    &::after {
+      content: "]";
+    }
+  }
+
+  .callout-content > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+pre {
+  position: relative;
+  margin: 28px 0;
+  padding: 0;
+  border: 2px solid var(--lightgray);
+  border-radius: 0;
+  background: var(--codeBackground);
+  overflow: hidden;
+  line-height: 1.55;
+  tab-size: 4;
+
+  // The top of the box says what language this is
+  &:not(:has(> code.mermaid))::before {
+    content: "text";
+    display: block;
+    padding: 0 16px;
+    line-height: 44px;
+    font-size: 17px;
+    color: var(--gray);
+    border-bottom: 2px solid var(--lightgray);
+  }
+
+  &[data-language]:not([data-language="plaintext"])::before {
+    content: attr(data-language);
+  }
+
+  & > code {
+    font-size: 17px;
+    padding: 14px 0;
+    color: var(--dark);
+    scrollbar-width: thin;
+    scrollbar-color: var(--lightgray) var(--codeBackground);
+
+    & > [data-line] {
+      padding: 0 20px 0 0;
+
+      &::before {
+        position: sticky;
+        left: 0;
+        box-sizing: border-box;
+        width: 44px;
+        margin: 0;
+        padding-right: 18px;
+        color: var(--quietMark);
+        background: var(--codeBackground);
+        user-select: none;
+      }
+    }
+
+    &[data-line-numbers-max-digits="3"] > [data-line]::before {
+      width: 56px;
+    }
+  }
+
+  & > .clipboard-button {
+    top: 0;
+    right: 0;
+    align-items: center;
+    height: 44px;
+    margin: 0;
+    padding: 0 16px;
+    opacity: 1;
+    font-size: 17px;
+    color: var(--secondary);
+    background: none;
+    border: 0;
+    border-radius: 0;
+
+    & > svg {
+      display: none;
+    }
+
+    &::after {
+      content: "copy";
+    }
+
+    // Quartz swaps in a tick with its own green once the code is copied
+    &:has(path[fill])::after {
+      content: "copied";
+    }
+
+    &:hover {
+      color: var(--light);
+      background: var(--tertiary);
+    }
+  }
+
+  @media #{$phone} {
+    margin-inline: calc(-1 * var(--gutter));
+    border-inline: 0;
+
+    & > code {
+      font-size: 16px;
+    }
+  }
+}
+
+figure[data-rehype-pretty-code-figure] {
+  margin: 0;
+  line-height: inherit;
+}
+
+.table-container {
+  margin: 28px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lightgray) var(--codeBackground);
+
+  & > table {
+    margin: 0;
+    padding: 0;
+  }
+
+  th,
+  td {
+    padding: 8px 14px;
+    border: 2px solid var(--lightgray);
+  }
+
+  th {
+    color: var(--dark);
+  }
+}
+
+img {
+  border-radius: 0;
+  // Diagrams are drawn in dark ink on nothing, so they need paper to show up on
+  background: #eefaf6;
+}
+
+.popover > .popover-inner {
+  padding: 16px 20px;
+  border: 2px solid var(--lightgray);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 16px;
+  line-height: 1.5;
+
+  .prompt-line,
+  canvas {
+    display: none;
+  }
+}
+
+@media print {
+  canvas,
+  .site-nav,
+  .site-footer,
+  .reading-line,
+  .clipboard-button {
+    display: none !important;
+  }
+}

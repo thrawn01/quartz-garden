@@ -1,0 +1,99 @@
+@use "../../styles/layout.scss" as *;
+
+.page > #quartz-body > .site-footer {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: calc(1040px + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) 40px;
+  text-align: left;
+  opacity: 1;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 28px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 24px;
+  }
+
+  .shelves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px 32px;
+
+    a {
+      display: block;
+      width: fit-content;
+      padding: 8px 0;
+    }
+  }
+
+  .shell {
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 2px dashed var(--lightgray);
+
+    form {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      color: var(--secondary);
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      padding: 0;
+      color: var(--dark);
+      caret-color: var(--tertiary);
+      background: none;
+      border: 0;
+      outline: 0;
+
+      &::placeholder {
+        color: var(--gray);
+        opacity: 1;
+      }
+    }
+  }
+
+  .shell-history {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    p {
+      margin: 0 0 14px;
+      white-space: pre-line;
+    }
+
+    .prompt-line {
+      margin-bottom: 8px;
+      color: var(--secondary);
+    }
+  }
+
+  @media #{$phone} {
+    .shell form {
+      font-size: 18px;
+    }
+  }
+}
+
+.page > #quartz-body:has(.home-page) > .site-footer {
+  max-width: calc(1000px + 2 * var(--gutter));
+
+  h2 {
+    font-size: 32px;
+
+    @media #{$phone} {
+      font-size: 27px;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@use "../../styles/layout.scss" as *;
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 30px;
+  font-size: 20px;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+
+    &[aria-current]:not(:hover) {
+      color: var(--tertiary);
+    }
+  }
+
+  @media #{$phone} {
+    gap: 0 22px;
+    font-size: 18px;
+  }
+}

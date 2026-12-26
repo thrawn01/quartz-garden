@@ -20,10 +20,17 @@ import DesktopOnly from "./DesktopOnly"
 import MobileOnly from "./MobileOnly"
 import RecentNotes from "./RecentNotes"
 import Breadcrumbs from "./Breadcrumbs"
-import NavList from "./NavList"
 import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
+import PageHeading from "./PageHeading"
+import HomeHeading from "./HomeHeading"
+import PageBody from "./pages/PageBody"
+import FolderBody from "./pages/FolderBody"
+import ReadNext from "./ReadNext"
+import ReadingLine from "./ReadingLine"
+import EnlargeableDiagrams from "./EnlargeableDiagrams"
+import SiteFooter from "./SiteFooter"
 
 export {
   ArticleTitle,
@@ -41,7 +48,6 @@ export {
   TagList,
   Graph,
   Backlinks,
-  NavList,
   Search,
   Footer,
   DesktopOnly,
@@ -52,4 +58,12 @@ export {
   Comments,
   Flex,
   ConditionalRender,
+  PageHeading,
+  HomeHeading,
+  PageBody,
+  FolderBody,
+  ReadNext,
+  ReadingLine,
+  EnlargeableDiagrams,
+  SiteFooter,
 }

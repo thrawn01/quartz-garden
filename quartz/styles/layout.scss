@@ -1,0 +1,3 @@
+// Screens at least this wide get the desktop arrangement of headings, columns and islands.
+// The islands frame themselves by the same width: see isPhone in components/island/scenes.ts.
+$phone: "(max-width: 719px)";

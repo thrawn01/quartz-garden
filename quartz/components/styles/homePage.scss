@@ -1,0 +1,127 @@
+@use "../../styles/layout.scss" as *;
+
+.center > article.home-page {
+  max-width: calc(1000px + 2 * var(--gutter));
+
+  p {
+    margin: 0 0 14px;
+  }
+
+  .introduction {
+    max-width: 760px;
+    padding-bottom: 46px;
+    font-size: 20px;
+  }
+
+  & > section {
+    padding-bottom: 60px;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 32px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 24px;
+  }
+
+  ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 48px;
+
+    // An odd one out gets the whole row
+    & > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .long-listing {
+    margin: 0;
+    border-top: 2px solid var(--lightgray);
+
+    & > div {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 0 28px;
+      padding: 12px 0;
+      border-bottom: 2px solid var(--lightgray);
+    }
+
+    dt {
+      font-size: 20px;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .numbered-lines {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: line;
+
+    li {
+      position: relative;
+      padding: 0 0 12px 58px;
+      counter-increment: line;
+
+      &::before {
+        content: counter(line);
+        position: absolute;
+        left: 0;
+        width: 36px;
+        text-align: right;
+        color: var(--gray);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 45px;
+        border-left: 2px solid var(--lightgray);
+      }
+    }
+  }
+
+  @media #{$phone} {
+    .introduction {
+      padding-bottom: 36px;
+    }
+
+    & > section {
+      padding-bottom: 48px;
+    }
+
+    h2 {
+      font-size: 27px;
+    }
+
+    .projects,
+    .long-listing > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .numbered-lines li {
+      padding-left: 42px;
+
+      &::before {
+        width: 20px;
+      }
+
+      &::after {
+        left: 29px;
+      }
+    }
+  }
+}

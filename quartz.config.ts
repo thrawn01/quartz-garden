@@ -1,5 +1,9 @@
 import { QuartzConfig } from "./quartz/cfg"
+import * as Component from "./quartz/components"
+import { nightColors, nightSyntax } from "./quartz/nightTheme"
 import * as Plugin from "./quartz/plugins"
+
+const terminalFont = { name: "Share Tech Mono", weights: [400], includeItalic: false }
 
 /**
  * Quartz 4 Configuration
@@ -24,34 +28,11 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "IBM Plex Sans",
-        body: "IBM Plex Sans",
-        code: "IBM Plex Mono",
+        header: terminalFont,
+        body: terminalFont,
+        code: terminalFont,
       },
-      colors: {
-        lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
-        },
-        darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
-        },
-      },
+      colors: { lightMode: nightColors, darkMode: nightColors },
     },
   },
   plugins: {
@@ -61,16 +42,13 @@ const config: QuartzConfig = {
         priority: ["frontmatter", "git", "filesystem"],
       }),
       Plugin.SyntaxHighlighting({
-        theme: {
-          light: "github-light",
-          dark: "github-dark",
-        },
+        theme: { light: nightSyntax, dark: nightSyntax },
         keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
-      Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
+      Plugin.CrawlLinks({ markdownLinkResolution: "shortest", externalLinkIcon: false }),
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
     ],
@@ -78,8 +56,8 @@ const config: QuartzConfig = {
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
-      Plugin.ContentPage(),
-      Plugin.FolderPage(),
+      Plugin.ContentPage({ pageBody: Component.PageBody() }),
+      Plugin.FolderPage({ pageBody: Component.FolderBody() }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
